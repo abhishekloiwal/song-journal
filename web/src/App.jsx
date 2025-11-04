@@ -15,7 +15,12 @@ export default function App() {
   const lastUrlRef = useRef('')
 
   const apiBase = useMemo(() => {
-    return import.meta.env.VITE_API_URL || 'http://localhost:8000'
+    const env = import.meta.env.VITE_API_URL
+    if (env) return env
+    if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+      return 'http://localhost:8000'
+    }
+    return 'https://web-production-323e5.up.railway.app'
   }, [])
 
   const setStep = (key, status) => {
