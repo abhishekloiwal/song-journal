@@ -5,3 +5,4 @@ pydantic>=2.8.2
 requests>=2.32.3
 openai>=1.30.0
 elevenlabs>=1.5.0
+python-multipart>=0.0.9
